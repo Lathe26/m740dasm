@@ -30,18 +30,23 @@ or run its unit tests with `./venv/bin/pytest`.
 
 ## Usage
 
-m740dasm accepts a plain binary file as input.  The file is assumed to be a ROM image that should be aligned to the top of memory.  For example, if a 32K file is given, m740dasm will assume the image should be located at 0x8000-0xFFFF.  After loading the image, the disassembler reads the vectors at the top of memory and starts tracing instructions from there.
+m740dasm accepts a plain binary file as input.  The file is assumed to be a ROM image that is aligned with the end of that specific MCU's vector table (typically 0xFFFF).  For example, if a 32K file is given, m740dasm will assume the image should be located at 0x8000-0xFFFF.  For a different example, if given a 2KB file for the MOS 6500/1, m740dasm will assume the image should be located at 0x0800-0x0FFF.  After loading the image, the disassembler reads the vectors and starts tracing instructions from there.
 
 ```
 $ ./venv/bin/m740dasm input.bin > output.asm
 ```
 
-The default MCU type is the `M3886` series.  Other types may be specified with the `-m` option, e.g. `-m M37450`.  Assuming the package was installed with `--editable` as shown above, you can add support for new devices by editing `devices.py`.
+The default MCU type is the `M3886` series.  Other types may be specified with the `-m` option, e.g. `-m M37450`.  Use `-l` to see a list of supported MCUs.  Assuming the package was installed with `--editable` as shown above, you can add support for new devices by editing `devices.py`.
 
-Most binaries will include some computed jumps, which m740dasm can't resolve on its own.  You can inform the disassembler of addresses containing code by adding them to the [`entry_points`](https://github.com/mnaberez/m740dasm/blob/9dd273a5230fcc265188e145cbda54c8db8afb29/m740dasm/command.py#L51-L52) list in `command.py`.
+Most binaries will include some computed jumps, which m740dasm can't resolve on its own.  You can inform the disassembler of an address containing code by using `--add-entry-point=ADDRESS`.
+
+If a vector in the vector table is not used, such as when the NMI pin is tied high, use `--disable-vector=ADDRESS` so that m740dasm will treat the 2 bytes starting at that address as normal data or instruction memory.
 
 Once disassembled, the output file can be re-assembled to an identical binary using [as740](http://shop-pdp.net/ashtml/as740.htm).  A sample [`Makefile`](https://github.com/mnaberez/m740dasm/blob/bbf8d3f541e28c48cb05fe2fa6acc8fd8e1304fa/m740dasm/tests/end_to_end/Makefile) is included in this repository that shows the required as740 commands.
 
-## Author
+## Authors
 
 [Mike Naberezny](https://github.com/mnaberez)
+
+Contributions from:
+- [Chris Dreher (Lathe26)](https://github.com/Lathe26)

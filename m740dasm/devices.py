@@ -452,3 +452,36 @@ Devices["50734"] = {"vector_table":
 }
 # Add an "alias" for M50734
 Devices["M50734"] = Devices["50734"]
+
+# "6500/1" (e.g. MOS 6500/1, NCR 6500/1, Rockwell R6500/1)
+# Source: https://6502.org/documents/datasheets/mos/mos_6500-1_one-chip_microcomputer_oct_1986.pdf
+Devices["6500-1"] = {"vector_table":
+    [ # Interrupt vector table - 6500/1 group
+        0x0ffa, # NMI
+        0x0ffc, # RESET
+        0x0ffe, # INT
+    ],
+    "symbol_table":
+    [ # Symbol Table - 6500/1 group
+        # I/O
+        Symbol(0x0080, "PORT_A",    "PORT A"),
+        Symbol(0x0081, "PORT_B",    "PORT B"),
+        Symbol(0x0082, "PORT_C",    "PORT C"),
+        Symbol(0x0083, "PORT_D",    "PORT D"),
+        Symbol(0x0084, "T_LATCH_U", "Timer upper byte latch"),
+        Symbol(0x0085, "T_LATCH_L", "Timer lower byte latch"),
+        Symbol(0x0086, "T_COUNT_U", "Timer upper byte counter (read)"),
+        Symbol(0x0087, "T_COUNT_L", "Timer lower byte counter (read)"),
+        Symbol(0x0088, "T_XFER",    "Timer upper latch write & transfer"),
+        Symbol(0x0089, "CLR_PA0",   "Clear PA0 positive-edge-detected flag"),
+        Symbol(0x008A, "CLR_PA1",   "Clear PA1 negative-edge-detected flag"),
+        Symbol(0x008F, "CONTROL",   "Control register"),
+
+        # vectors
+        Symbol(0x0ffa, "NMI",       "NMI (External non-maskable interrupt)"),
+        Symbol(0x0ffc, "RESET",     "Reset vector"),
+        Symbol(0x0ffe, "INT",       "INT (External interrupt)"),
+    ]
+}
+# Add an "alias" for 6500/1
+Devices["R6500-1"] = Devices["6500-1"]

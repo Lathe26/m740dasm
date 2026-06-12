@@ -8,7 +8,7 @@ class SymbolCreatingAnalyzerTests(unittest.TestCase):
     def test_analyze_makes_lab_symbol_for_jump_target(self):
         table = symbols.SymbolTable()
         analyzer = symbols.SymbolCreatingAnalyzer(table)
-        mem = memory.Memory(bytearray(0x10000))
+        mem = memory.Memory(bytearray(0x10000), range(0, 0x10000))
         intable = disasm.Instruction(location=0xF000, opcode=0x60,
                                   addr_mode=AddressModes.Implied)
         mem.set_instruction(0xF000, intable)
@@ -19,7 +19,7 @@ class SymbolCreatingAnalyzerTests(unittest.TestCase):
     def test_analyze_makes_sub_symbol_for_call_target(self):
         table = symbols.SymbolTable()
         analyzer = symbols.SymbolCreatingAnalyzer(table)
-        mem = memory.Memory(bytearray(0x10000))
+        mem = memory.Memory(bytearray(0x10000), range(0, 0x10000))
         intable = disasm.Instruction(location=0xF000, opcode=0x60,
                                   addr_mode=AddressModes.Implied)
         mem.set_instruction(0xF000, intable)
@@ -30,7 +30,7 @@ class SymbolCreatingAnalyzerTests(unittest.TestCase):
     def test_analyze_makes_sub_symbol_for_jump_and_call_target(self):
         table = symbols.SymbolTable()
         analyzer = symbols.SymbolCreatingAnalyzer(table)
-        mem = memory.Memory(bytearray(0x10000))
+        mem = memory.Memory(bytearray(0x10000), range(0, 0x10000))
         intable = disasm.Instruction(location=0xF000, opcode=0x60,
                                   addr_mode=AddressModes.Implied)
         mem.set_instruction(0xF000, intable)
@@ -42,7 +42,7 @@ class SymbolCreatingAnalyzerTests(unittest.TestCase):
     def test_analyze_doesnt_make_symbol_for_jump_to_mid_Instruction(self):
         table = symbols.SymbolTable()
         analyzer = symbols.SymbolCreatingAnalyzer(table)
-        mem = memory.Memory(bytearray(0x10000))
+        mem = memory.Memory(bytearray(0x10000), range(0, 0x10000))
         intable = disasm.Instruction(opcode=0x31, operands=(0xaa, 0xbb,),
                                   addr_mode=AddressModes.Absolute)
         self.assertTrue(len(intable), 3)
@@ -56,7 +56,7 @@ class SymbolCreatingAnalyzerTests(unittest.TestCase):
     def test_analyze_doesnt_overwrite_code_exitableing_symbol(self):
         table = symbols.SymbolTable()
         analyzer = symbols.SymbolCreatingAnalyzer(table)
-        mem = memory.Memory(bytearray(0x10000))
+        mem = memory.Memory(bytearray(0x10000), range(0, 0x10000))
         mem.annotate_jump_target(0xF000)
         mem.annotate_call_target(0xF000)
         intable = disasm.Instruction(location=0xF000, opcode=0x60,

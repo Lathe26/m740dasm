@@ -1,9 +1,10 @@
 import struct
 
 class Printer(object):
-    def __init__(self, memory, start_address, symbol_table):
+    def __init__(self, memory, traceable_range, symbol_table):
         self.memory = memory
-        self.start_address = start_address
+        self.start_address = min(traceable_range)
+        self.traceable_range = traceable_range
         self.symbol_table = symbol_table
         self.last_line_type = None
 
@@ -12,7 +13,7 @@ class Printer(object):
         self.print_symbols()
 
         address = self.start_address
-        while address < len(self.memory):
+        while address in self.traceable_range:
             self.print_blank(address)
             self.print_label(address)
 

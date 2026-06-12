@@ -19,6 +19,9 @@ class SymbolTable(object):
     def __setitem__(self, address, symbol):
         self._symbols_by_address[address] = symbol
 
+    def __delitem__(self, key):
+        self._symbols_by_address.pop(key)
+
     def analyze_symbols(self, memory):
         SymbolCreatingAnalyzer(self).analyze(memory)
 

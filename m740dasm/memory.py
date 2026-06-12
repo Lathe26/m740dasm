@@ -1,7 +1,17 @@
 
 class Memory(object):
-    def __init__(self, rom):
-        self.contents = bytearray(0x10000 - len(rom)) + bytearray(rom)
+    def __init__(self, rom, traceable_range):
+        # Compute whether the rom goes at the start, middle, or end of memory.
+        start_address = min(traceable_range)
+        end_address = max(traceable_range)
+        self.contents = bytearray()
+        if start_address > 0:
+            self.contents += bytearray(start_address)
+        if end_address - start_address > 0:
+            self.contents += bytearray(rom)
+        if end_address < 0xFFFF:
+            self.contents += bytearray(0xFFFF - end_address)
+
         self.instructions = {}
         self.types = {}
         self.annotations = {}
